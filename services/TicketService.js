@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { where } = require('sequelize');
 
 class TicketService
 {
@@ -105,9 +106,52 @@ class TicketService
         return ticket;
     }
 
-    async calculatePrice()
+    async calculatePrice(journeyId, fromStationId, toStationId)
     {
-        
+        const fromStop = await this.JourneyStop.findOne(
+        {
+            where:
+            {
+                journeyId: journeyId,
+                stationId: fromStationId
+            }
+        });
+
+        const toStop = await this.JourneyStop.findOne(
+        {
+            where:
+            {
+                journeyId: journeyId,
+                stationId: toStationId
+            }
+        });
+
+        if (!fromStop || !toStop || fromStop.stopSequence >= toStop.stopSequence)
+        {
+            throw new Error("Invalid journey route");
+        }
+
+        const numberOfStops = toStop.stopSequence - fromStop.stopSequence;
+
+        let price;
+
+        if (numberOfStops <= 3)
+        {
+            price = 70;
+        }
+        else if (numberOfStops <= 6)
+        {
+            price = 90;
+        }
+        else
+        {
+            price = 110;
+        }
+
+        return {
+            numberOfStops,
+            price
+        };
     }
 }
 
