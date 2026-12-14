@@ -108,6 +108,7 @@ class TicketService
 
     async calculatePrice(journeyId, fromStationId, toStationId)
     {
+        // Finner stasjonen passasjeren reiser fra og spesifikk reise
         const fromStop = await this.JourneyStop.findOne(
         {
             where:
@@ -117,6 +118,7 @@ class TicketService
             }
         });
 
+        // Finner stasjonen passasjeren reiser til og spesifikk reise
         const toStop = await this.JourneyStop.findOne(
         {
             where:
@@ -126,23 +128,29 @@ class TicketService
             }
         });
 
+        // Hvis stasjon fra eller til mangler, eller reisens stopSequence-property er større i fromStop enn i toStop så kommer det feil
+        // fromStop større en toStop er i prinsippet å pøve å reise baklengs på turen
         if (!fromStop || !toStop || fromStop.stopSequence >= toStop.stopSequence)
         {
             throw new Error("Invalid journey route");
         }
 
+        // Trekker da stopSequence-property fra stopSequence i fromStop for å finne ut antall stop
         const numberOfStops = toStop.stopSequence - fromStop.stopSequence;
 
         let price;
 
+        // Hvis da antall stop er mindre enn, eller lik 3, så er prisen 70 kr
         if (numberOfStops <= 3)
         {
             price = 70;
         }
+        // Hvis antall stop er mindre enn, eller lik 6, så er prisen 90 kr
         else if (numberOfStops <= 6)
         {
             price = 90;
         }
+        // Er den over 6, så er prisen 110 kr
         else
         {
             price = 110;

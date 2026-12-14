@@ -29,6 +29,35 @@ router.post('/', isAuthenticated, async function(req, res, next)
 });
 
 
+// Postman URL-example: http://localhost:3000/tickets/price?journeyId=1&fromStationId=1&toStationId=4
+router.get('/price', async function(req, res, next)
+{
+    try
+    {
+        // Query-parametere er da disse: journeyId=1&fromStationId=1&toStationId=4
+        // journeyId er da 1, fromStationId er også 1, toStationId er 4
+        const { journeyId, fromStationId, toStationId } = req.query;
+
+        const result = await ticketService.calculatePrice(
+            journeyId,
+            fromStationId,
+            toStationId
+        );
+
+        return res.status(200).json(
+        {
+            status: "success",
+            statuscode: 200,
+            data: result
+        });
+    }
+    catch(err)
+    {
+        return next(err);
+    }
+});
+
+
 router.get('/:id', isAuthenticated, async function(req, res, next)
 {
     try

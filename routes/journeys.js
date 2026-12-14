@@ -6,11 +6,12 @@ const db = require('../models');
 const journeyService = new JourneyService(db);
 
 
-// Postman URL: http://localhost:3000/journeys/search?from=1&to=2&date=2026-11-02
+// Postman URL-example: http://localhost:3000/journeys/search?from=1&to=2&date=2026-11-02
 router.get('/search', async function(req, res, next)
 {
     try
     {
+        // Query-parametere er da disse: from=1&to=2&date=2026-11-02
         const { from, to, date } = req.query;
 
         const journeys = await journeyService.getJourneysBetweenStations

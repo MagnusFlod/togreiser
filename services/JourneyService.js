@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 class JourneyService
 {
     constructor(db)
