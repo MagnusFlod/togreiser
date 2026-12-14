@@ -1,8 +1,84 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+/* Nullstiller standard marger og padding */
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-a {
-  color: #00B7FF;
+/* Generell styling */
+body
+{
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* Navigasjonsfelt */
+header
+{
+    background-color: #173b55;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Navigasjon */
+nav ul
+{
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a
+{
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover
+{
+    text-decoration: underline;
+}
+
+/* Hovedseksjon på forsiden */
+.hero
+{
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('/images/hongbin-Lsy9wWX6mgk-unsplash.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 810px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+}
+
+/* Overskrift */
+.hero h2
+{
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+/* Beskrivende tekst */
+.hero p
+{
+    font-size: 18px;
+    color: white;
 }
