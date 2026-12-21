@@ -82,3 +82,25 @@ nav a:hover
     font-size: 18px;
     color: white;
 }
+
+.journey-card
+{
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    max-width: 600px;
+}
+
+.journey-card h3
+{
+    color: #173b55;
+    margin-bottom: 12px;
+}
+
+.journey-card p
+{
+    margin-bottom: 8px;
+    color: #444;
+}

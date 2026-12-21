@@ -129,6 +129,10 @@ class JourneyService
                         }
                     ]
                 }
+            ],
+            order:
+            [
+                [{ model: this.JourneyStop }, 'stopSequence', 'ASC']
             ]
         });
     }

@@ -28,7 +28,7 @@ router.post('/', isAuthenticated, isAdmin, async function(req, res, next)
     
 });
 
-router.get('/', isAuthenticated, async function(req, res, next)
+router.get('/', async function(req, res, next)
 {
     try
     {

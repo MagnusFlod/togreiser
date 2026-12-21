@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finn din reise – Togreiser</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <h1>Togreiser</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Forside</a></li>
+                <li><a href="/my-tickets.html">Mine billetter</a></li>
+                <li><a href="/login.html">Logg inn</a></li>
+                <li><a href="/register.html">Registrer deg</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="search-section">
+            <h2>Finn din togreise</h2>
+            <p>Velg hvor du ønsker å reise fra og til.</p>
+            <form id="journey-search-form">
+                <div>
+                    <label for="from-station">Fra:</label>
+                    <select id="from-station" name="fromStation" required>
+                        <option value="">Velg avreisestasjon</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="to-station">Til:</label>
+                    <select id="to-station" name="toStation" required>
+                        <option value="">Velg ankomststasjon</option>
+                    </select>
+                    <div>
+                    <label for="travel-date">Reisedato:</label>
+                        <input type="date" id="travel-date" name="travelDate" required>
+                    </div>
+                </div>
+                <button type="submit">Søk etter reiser</button>
+            </form>
+            <div id="search-results"></div>
+        </section>
+    </main>
+    <script src="/javascripts/reiser.js"></script>
+</body>
+</html>

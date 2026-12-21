@@ -8,7 +8,7 @@ const db = require('../models');
 const userService = new UserService(db);
 
 
-router.get('/', async function(req, res, next)
+router.get('/', isAuthenticated, isAdmin, async function(req, res, next)
 {
   try
   {
