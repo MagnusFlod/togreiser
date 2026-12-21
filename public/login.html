@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logg inn – Togreiser</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <h1>Togreiser</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Forside</a></li>
+                <li><a href="/reiser.html">Finn din reise</a></li>
+                <li><a href="/register.html">Registrer deg</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="login-section">
+            <h2>Logg inn</h2>
+            <p>Logg inn med din bruker.</p>
+            <form id="login-form">
+                <div>
+                    <label for="usernameOrEmail">Brukernavn eller e-post:</label>
+                    <input type="text" id="usernameOrEmail" name="usernameOrEmail" required>
+                </div>
+                <div>
+                    <label for="password">Passord:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Logg inn</button>
+            </form>
+            <div id="login-message"></div>
+        </section>
+    </main>
+    <script src="/javascripts/login.js"></script>
+</body>
+</html>
