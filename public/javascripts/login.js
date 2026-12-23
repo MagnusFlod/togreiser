@@ -51,9 +51,15 @@ loginForm.addEventListener('submit', async function(event)
         {
             loginMessage.textContent = result.data.result;
 
-            // Vi skal håndtere JWT-tokenet her etterpå
+            const token = result.data.token;
+            const username = result.data.name;
+            const userId = result.data.id;
+
+            sessionStorage.setItem('token', token);
+            sessionStorage.setItem('username', username);
+            sessionStorage.setItem('userId', userId);
+
             console.log('Login vellykket!');
-            console.log('Token:', result.data.token);
         }
         else
         {
